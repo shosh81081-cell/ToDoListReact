@@ -1,0 +1,525 @@
+@import url('https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Varela+Round&display=swap');
+
+/* ===== בסיס: דורס את העיצוב הישן ===== */
+html,
+body {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    min-width: 0 !important;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Varela Round', 'Segoe UI', Arial, sans-serif !important;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb, #fbc2eb, #ffe29f) !important;
+    background-size: 400% 400% !important;
+    animation: bgMove 18s ease infinite;
+    overflow-x: hidden;
+}
+
+/* ===== עמוד ===== */
+.tt-page {
+    position: fixed;
+    inset: 0;
+    overflow-y: auto;
+    display: flex;
+    padding: 40px 16px;
+    box-sizing: border-box;
+    z-index: 1;
+}
+
+/* ===== קישוטים ברקע ===== */
+.tt-deco {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.tt-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(45px);
+    opacity: 0.55;
+    animation: float 12s ease-in-out infinite;
+}
+
+.tt-blob.b1 {
+    width: 320px;
+    height: 320px;
+    background: #ff6b9d;
+    top: -90px;
+    right: -70px;
+}
+
+.tt-blob.b2 {
+    width: 380px;
+    height: 380px;
+    background: #4ecdc4;
+    bottom: -120px;
+    left: -90px;
+    animation-delay: -4s;
+}
+
+.tt-blob.b3 {
+    width: 220px;
+    height: 220px;
+    background: #ffd93d;
+    top: 40%;
+    left: 12%;
+    animation-delay: -8s;
+}
+
+.tt-emoji {
+    position: absolute;
+    animation: floaty 6s ease-in-out infinite;
+    filter: drop-shadow(3px 3px 0 rgba(45, 42, 74, 0.25));
+}
+
+.tt-emoji.e1 {
+    top: 8%;
+    left: 8%;
+    font-size: 56px;
+}
+
+.tt-emoji.e2 {
+    top: 18%;
+    right: 10%;
+    font-size: 40px;
+    animation-delay: -1s;
+}
+
+.tt-emoji.e3 {
+    bottom: 12%;
+    right: 8%;
+    font-size: 62px;
+    animation-delay: -2s;
+}
+
+.tt-emoji.e4 {
+    bottom: 24%;
+    left: 12%;
+    font-size: 38px;
+    animation-delay: -3s;
+}
+
+.tt-emoji.e5 {
+    top: 55%;
+    right: 4%;
+    font-size: 44px;
+    animation-delay: -4s;
+}
+
+.tt-emoji.e6 {
+    top: 72%;
+    left: 4%;
+    font-size: 46px;
+    animation-delay: -5s;
+}
+
+.tt-doodle {
+    position: absolute;
+    opacity: 0.45;
+    animation: wiggle 7s ease-in-out infinite;
+}
+
+.tt-doodle.d1 {
+    width: 130px;
+    top: 30%;
+    left: 3%;
+}
+
+.tt-doodle.d2 {
+    width: 80px;
+    top: 6%;
+    right: 26%;
+    animation-delay: -2s;
+}
+
+.tt-doodle.d3 {
+    width: 90px;
+    bottom: 8%;
+    left: 30%;
+    animation-delay: -4s;
+}
+
+.tt-doodle.d4 {
+    width: 150px;
+    bottom: 35%;
+    right: 2%;
+    animation-delay: -1s;
+}
+
+/* ===== כרטיס ===== */
+.tt-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 560px;
+    background: #fffdf7;
+    border: 3px solid #2d2a4a;
+    border-radius: 28px;
+    box-shadow: 10px 10px 0 #2d2a4a;
+    padding: 40px 28px 28px;
+    box-sizing: border-box;
+    margin: 0 auto;
+}
+
+.tt-tape {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    width: 130px;
+    height: 34px;
+    transform: translateX(-50%) rotate(-4deg);
+    background: rgba(255, 217, 61, 0.8);
+    border: 2px dashed rgba(45, 42, 74, 0.3);
+}
+
+/* ===== כותרת ===== */
+.tt-title {
+    font-family: 'Amatic SC', 'Varela Round', cursive;
+    font-size: 66px;
+    margin: 0;
+    text-align: center;
+    color: #2d2a4a;
+    line-height: 1;
+    position: relative;
+}
+
+.tt-spark {
+    display: inline-block;
+    font-size: 34px;
+    animation: spin 4s linear infinite;
+}
+
+.tt-squiggle {
+    display: block;
+    width: 190px;
+    margin: 6px auto 0;
+}
+
+.tt-date {
+    text-align: center;
+    color: #7a6f9b;
+    font-size: 15px;
+    margin: 10px 0 24px;
+}
+
+/* ===== טופס הוספה ===== */
+.tt-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.tt-input {
+    flex: 1;
+    padding: 14px 18px;
+    font-size: 18px;
+    font-family: inherit;
+    color: #2d2a4a;
+    border: 3px solid #2d2a4a;
+    border-radius: 16px;
+    background: #fff;
+    outline: none;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.tt-input::placeholder {
+    color: #b3abd0;
+}
+
+.tt-input:focus {
+    box-shadow: 5px 5px 0 #ff6b9d;
+    transform: translate(-2px, -2px);
+}
+
+.tt-add {
+    width: 58px;
+    border: 3px solid #2d2a4a !important;
+    border-radius: 16px;
+    background: #ffd93d !important;
+    font-size: 32px;
+    font-weight: bold;
+    color: #2d2a4a;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 #2d2a4a;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.tt-add:hover {
+    transform: translate(-2px, -2px) rotate(-8deg);
+    box-shadow: 6px 6px 0 #2d2a4a;
+}
+
+.tt-add:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #2d2a4a;
+}
+
+/* ===== פס התקדמות ===== */
+.tt-progress {
+    margin-bottom: 20px;
+}
+
+.tt-progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    color: #2d2a4a;
+    margin-bottom: 7px;
+}
+
+.tt-bar {
+    height: 16px;
+    border: 2.5px solid #2d2a4a;
+    border-radius: 999px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.tt-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: repeating-linear-gradient(45deg, #4ecdc4 0 10px, #7ee8e0 10px 20px);
+    transition: width 0.5s ease;
+}
+
+/* ===== רשימה ===== */
+.tt-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tt-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 2.5px solid #2d2a4a;
+    border-inline-start: 10px solid var(--c);
+    border-radius: 18px;
+    animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.tt-item:nth-child(odd) {
+    transform: rotate(-0.6deg);
+}
+
+.tt-item:nth-child(even) {
+    transform: rotate(0.6deg);
+}
+
+.tt-item:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.tt-item.done {
+    background: #faf8ff;
+}
+
+.tt-check {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    flex-shrink: 0;
+    border: 2.5px solid #2d2a4a;
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.tt-check::before {
+    content: '✓';
+    font-size: 17px;
+    font-weight: bold;
+    color: #fff;
+    transform: scale(0);
+    transition: transform 0.2s;
+}
+
+.tt-check:hover {
+    transform: scale(1.1);
+}
+
+.tt-check:checked {
+    background: var(--c);
+}
+
+.tt-check:checked::before {
+    transform: scale(1);
+}
+
+.tt-name {
+    flex: 1;
+    font-size: 19px;
+    color: #2d2a4a;
+    word-break: break-word;
+    transition: color 0.2s;
+}
+
+.tt-item.done .tt-name {
+    color: #a39cbf;
+    text-decoration: line-through;
+    text-decoration-color: var(--c);
+    text-decoration-thickness: 3px;
+}
+
+.tt-delete {
+    border: none !important;
+    background: none !important;
+    font-size: 20px;
+    color: #ff6b9d;
+    cursor: pointer;
+    opacity: 0;
+    padding: 4px 9px;
+    border-radius: 10px;
+    transition: opacity 0.2s, transform 0.2s, background 0.2s;
+}
+
+.tt-item:hover .tt-delete {
+    opacity: 1;
+}
+
+.tt-delete:hover {
+    background: #ffe3ee !important;
+    transform: rotate(90deg);
+}
+
+@media (hover: none) {
+    .tt-delete {
+        opacity: 1;
+    }
+}
+
+/* ===== מצב ריק ===== */
+.tt-empty {
+    text-align: center;
+    padding: 26px 10px;
+    color: #7a6f9b;
+    font-size: 18px;
+}
+
+.tt-empty-emoji {
+    display: block;
+    font-size: 150px;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    animation: bounce 1.5s ease-in-out infinite;
+}
+
+/* ===== אנימציות ===== */
+@keyframes bgMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(30px, -25px);
+    }
+}
+
+@keyframes floaty {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(8deg);
+    }
+}
+
+@keyframes wiggle {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(10deg);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ===== מסכים קטנים ===== */
+@media (max-width: 600px) {
+    .tt-title {
+        font-size: 50px;
+    }
+
+    .tt-card {
+        padding: 34px 18px 22px;
+        box-shadow: 6px 6px 0 #2d2a4a;
+        margin: auto
+    }
+
+    .tt-emoji,
+    .tt-doodle {
+        opacity: 0.35;
+    }
+}
