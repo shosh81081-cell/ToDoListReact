@@ -2,7 +2,7 @@
 import axios from 'axios';
 
 // כתובת ברירת מחדל לכל הקריאות
-axios.defaults.baseURL = 'http://localhost:5218';
+axios.defaults.baseURL = process.env.REACT_APP_API_URL;
 
 // Interceptor לתפיסת שגיאות ב־Response
 axios.interceptors.response.use(
